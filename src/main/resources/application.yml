@@ -7,13 +7,10 @@
 # - 配置数据库连接信息
 # - 配置 MyBatis-Plus 的行为
 #
-# 格式说明：
-# - YAML 格式，用缩进表示层级关系（不能用 Tab，必须用空格）
-# - 冒号后面要有一个空格
-#
-# 类比：
-# - 就像餐厅的"装修方案"，决定了餐厅开在哪条街（端口）、
-#   仓库在哪（数据库）、怎么管理库存（MyBatis-Plus）
+# 格式说明（YAML格式）：
+# - 用缩进表示层级关系（不能用 Tab 键，必须用空格）
+# - 冒号后面必须有一个空格
+# - # 开头的行是注释，程序不会执行
 # ============================================================
 
 # ============================================================
@@ -26,24 +23,25 @@ server:
   port: 8080
 
 # ============================================================
-# Spring 配置
+# Spring 框架配置
 # ============================================================
 spring:
   # 数据库连接配置
   datasource:
-    # MySQL 驱动类名：告诉 Spring 用哪个"运输车"连接数据库
-    # com.mysql.cj.jdbc.Driver 是 MySQL 8.x 的驱动类名
+    # MySQL 驱动类名：告诉 Spring 用哪个驱动连接数据库
+    # com.mysql.cj.jdbc.Driver 是 MySQL 8.x 版本的驱动类名
     driver-class-name: com.mysql.cj.jdbc.Driver
 
     # 数据库连接 URL：告诉程序数据库在哪里
-    # 格式：jdbc:mysql://主机:端口/数据库名?参数
+    # 格式：jdbc:mysql://主机地址:端口号/数据库名?参数1&参数2
     # 参数说明：
-    #   useUnicode=true          - 使用 Unicode 编码
-    #   characterEncoding=utf-8  - 字符编码为 UTF-8（支持中文）
+    #   useUnicode=true          - 使用 Unicode 编码，支持中文
+    #   characterEncoding=utf-8  - 字符编码为 UTF-8
     #   serverTimezone=Asia/Shanghai - 时区设置为上海时间
     url: jdbc:mysql://localhost:3306/jd_ecommerce?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
 
     # 数据库用户名：你的 MySQL 登录账号
+    # 默认安装 MySQL 时通常是 root
     username: root
 
     # 数据库密码：你的 MySQL 登录密码
@@ -51,17 +49,20 @@ spring:
     password: root
 
 # ============================================================
-# MyBatis-Plus 配置
+# MyBatis-Plus 框架配置
 # ============================================================
 mybatis-plus:
+  # 高级配置
   configuration:
-    # 下划线转驼峰命名：
-    # 数据库字段名：create_time（下划线命名）
-    # Java 属性名：createTime（驼峰命名）
-    # 开启后，MyBatis-Plus 自动帮你转换
+    # 下划线转驼峰命名转换
+    # 作用：数据库字段名 create_time → Java属性名 createTime
+    # 数据库通常用下划线命名（create_time）
+    # Java 通常用驼峰命名（createTime）
+    # 开启后 MyBatis-Plus 自动帮你转换，不需要手写映射
     map-underscore-to-camel-case: true
 
-    # SQL 日志输出：
-    # 在控制台打印执行的 SQL 语句，方便调试
-    # 开发环境建议开启，生产环境应该关闭（否则会泄露 SQL 信息）
+    # SQL 日志输出配置
+    # 作用：在控制台打印执行的 SQL 语句，方便调试
+    # 例如你会看到：SELECT * FROM user WHERE id = 1
+    # 开发环境建议开启，生产环境必须关闭（否则泄露 SQL 信息）
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

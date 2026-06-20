@@ -1,98 +1,84 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- 
-    ============================================================
-    pom.xml - Maven 项目的核心配置文件
-    ============================================================
-    
-    作用：
-    - 声明项目的基本信息（叫什么名字、用什么版本）
-    - 管理项目依赖（用到哪些第三方工具库）
-    - 配置构建工具（如何编译、打包项目）
-    
-    类比：
-    - 就像餐厅的"采购清单"，告诉 Maven 你需要买哪些食材（依赖库）
-    - Maven 会自动帮你下载并管理这些依赖
-    ============================================================
--->
+<!-- pom.xml 是 Maven 项目的核心配置文件，管理项目依赖和构建配置 -->
+<!-- Maven 是 Java 项目的包管理工具，类似 npm 之于 JavaScript -->
+<!-- 通过 pom.xml 声明项目需要的第三方库，Maven 会自动下载 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
          http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <!-- POM 模型版本，固定为 4.0.0 -->
+    <!-- POM 模型版本，固定写法，不需要修改 -->
     <modelVersion>4.0.0</modelVersion>
 
-    <!-- 
-        父项目声明：
-        - 继承 Spring Boot 的默认配置
-        - Spring Boot 帮你管理了很多依赖的版本，你不需要手动指定每个版本号
-        - 例如：你用 spring-boot-starter-web，Spring Boot 自动知道该用哪个版本的 Spring MVC
+    <!--
+        父项目声明：继承 Spring Boot 的默认配置
+        作用：Spring Boot 帮你管理了上百个依赖的版本号
+        你只需要声明用哪个 starter，版本号自动匹配
+        这样避免了版本冲突问题
     -->
     <parent>
+        <!-- 组织标识：Spring 官方 -->
         <groupId>org.springframework.boot</groupId>
+        <!-- 项目标识：Spring Boot 父级 POM -->
         <artifactId>spring-boot-starter-parent</artifactId>
+        <!-- Spring Boot 版本号，推荐使用 2.7.x 或 3.x -->
         <version>2.7.18</version>
     </parent>
 
-    <!-- 
-        项目基本信息：
-        - groupId：组织/公司标识（通常是域名倒写，如 com.jd）
-        - artifactId：项目/模块名称（如 ecommerce）
-        - version：项目版本号
-        - 这三个字段组合起来唯一标识一个 Maven 项目：com.jd:ecommerce:1.0.0
+    <!--
+        项目坐标：唯一标识这个项目
+        三个属性组合 = 项目在 Maven 仓库中的唯一地址
+        类比：就像身份证号，全国唯一
     -->
+    <!-- 组织标识：通常是公司域名倒写，如 com.jd -->
     <groupId>com.jd</groupId>
+    <!-- 项目标识：当前项目的名称 -->
     <artifactId>ecommerce</artifactId>
+    <!-- 版本号：项目当前版本 -->
     <version>1.0.0</version>
 
-    <!-- 
-        属性配置：
-        - 定义一些变量，方便后面引用
-        - 例如：java.version = 1.8，表示使用 Java 8 的语法特性
+    <!--
+        属性配置：定义变量，方便在 pom.xml 中复用
+        后面可以用 ${java.version} 引用这里的值
     -->
     <properties>
+        <!-- Java 版本：使用 Java 8 的语法特性 -->
         <java.version>1.8</java.version>
     </properties>
 
-    <!-- 
-        ============================================================
-        依赖管理（Dependencies）：
-        这里列出项目需要的所有第三方工具库
-        ============================================================
+    <!--
+        依赖管理：列出项目需要的所有第三方库
+        每个 dependency 就像一个"工具包"
+        Maven 会自动下载这些库及其所有依赖
     -->
     <dependencies>
 
-        <!-- 
-            Spring Boot Web 启动器：
-            作用：让 Spring Boot 具备 Web 开发能力
+        <!--
+            Spring Boot Web 启动器
+            作用：让项目具备 Web 开发能力
             包含：
-            - Spring MVC：处理 HTTP 请求（GET、POST、PUT、DELETE）
-            - Tomcat 内嵌服务器：让项目可以独立运行，不需要单独安装 Tomcat
-            - JSON 处理：自动将 Java 对象转成 JSON 格式返回给前端
-            
-            类比：
-            - 就像餐厅的"前台接待员"，负责接收客人的点单（HTTP 请求）
+            1. Spring MVC - 处理 HTTP 请求（GET/POST/PUT/DELETE）
+            2. Tomcat 内嵌服务器 - 项目可以独立运行，不需要额外安装 Tomcat
+            3. Jackson JSON 处理 - 自动将 Java 对象转成 JSON 返回给前端
+            类比：餐厅的"前台接待员"，负责接收客人的点单
         -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
 
-        <!-- 
-            MyBatis-Plus 启动器：
-            作用：简化数据库操作
+        <!--
+            MyBatis-Plus 启动器
+            作用：简化数据库操作，提供自动生成 SQL 的能力
             包含：
-            - MyBatis：Java 操作数据库的框架
-            - MyBatis-Plus：在 MyBatis 基础上增强，提供自动生成 SQL 的能力
-            
-            有了它，你不需要手写 SQL 语句，只需要调用方法就能完成增删改查：
-            - insert()：新增数据
-            - deleteById()：删除数据
-            - updateById()：修改数据
-            - selectById()：根据ID查询
-            - selectList()：查询列表
-            
-            类比：
-            - 就像餐厅的"仓库管理员"，负责从仓库（数据库）取货、放货
+            1. MyBatis - Java 操作数据库的基础框架
+            2. MyBatis-Plus - 在 MyBatis 基础上增强，提供 CRUD 方法自动生成
+            有了它，你不需要手写 SQL，只需调用方法：
+            - insert() 新增
+            - deleteById() 删除
+            - updateById() 修改
+            - selectById() 根据ID查询
+            - selectList() 查询列表
+            类比：餐厅的"仓库管理员"，负责从仓库取货、放货
         -->
         <dependency>
             <groupId>com.baomidou</groupId>
@@ -100,46 +86,44 @@
             <version>3.5.3.1</version>
         </dependency>
 
-        <!-- 
-            MySQL 数据库驱动：
+        <!--
+            MySQL 数据库驱动
             作用：让 Java 程序能够连接 MySQL 数据库
-            scope=runtime 表示：只在运行时使用，编译时不需要
-            
-            类比：
-            - 就像餐厅和仓库之间的"运输车"，负责搬运数据
-            - 没有它，Java 就不知道怎么和 MySQL "说话"
+            scope=runtime 表示只在运行时使用，编译时不需要
+            类比：餐厅和仓库之间的"运输车"，负责搬运数据
+            没有它，Java 就不知道怎么和 MySQL "说话"
         -->
         <dependency>
             <groupId>mysql</groupId>
             <artifactId>mysql-connector-java</artifactId>
             <version>8.0.33</version>
+            <!-- runtime 表示运行时才需要，编译时不需要 -->
             <scope>runtime</scope>
         </dependency>
 
-        <!-- 
-            Lombok：
+        <!--
+            Lombok 注解库
             作用：通过注解自动生成代码，减少重复劳动
-            例如：
-            - @Data 注解会自动生成 getter/setter/toString/equals/hashCode 方法
-            - 你不需要手写几十行代码，一个注解搞定
-            
-            类比：
-            - 就像餐厅的"自动洗碗机"，你只需要放进去，它自动帮你洗好
+            例如：@Data 注解自动生成 getter/setter/toString/equals/hashCode
+            你不需要手写几十行代码，一个注解搞定
+            类比：餐厅的"自动洗碗机"，你只需要放进去，它自动帮你洗好
         -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
+            <!-- optional=true 表示使用此项目的项目不需要传递依赖 Lombok -->
             <optional>true</optional>
         </dependency>
 
     </dependencies>
 
-    <!-- 
-        构建配置：
-        - 指定如何编译和打包项目
-        - spring-boot-maven-plugin：Spring Boot 的打包插件
-          它会把所有依赖打包成一个可执行的 JAR 文件
-        -->
+    <!--
+        构建配置：指定如何编译和打包项目
+        spring-boot-maven-plugin 插件的作用：
+        1. 把项目打包成一个可执行的 JAR 文件
+        2. 所有依赖都包含在这个 JAR 中
+        3. 运行命令：java -jar ecommerce-1.0.0.jar
+    -->
     <build>
         <plugins>
             <plugin>
@@ -147,7 +131,7 @@
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <configuration>
                     <excludes>
-                        <!-- 打包时排除 Lombok（它只在编译时使用，运行时不需要） -->
+                        <!-- 打包时排除 Lombok，它只在编译时使用，运行时不需要 -->
                         <exclude>
                             <groupId>org.projectlombok</groupId>
                             <artifactId>lombok</artifactId>

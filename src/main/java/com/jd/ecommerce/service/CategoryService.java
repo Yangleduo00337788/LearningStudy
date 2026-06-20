@@ -1,7 +1,10 @@
+// 声明当前文件所属的包
 package com.jd.ecommerce.service;
 
+// 导入 Category 实体类
 import com.jd.ecommerce.entity.Category;
 
+// 导入 List 集合：用于存储多个对象
 import java.util.List;
 
 /**
@@ -9,15 +12,10 @@ import java.util.List;
  *
  * <p>定义商品分类相关的业务方法，具体实现在 {@link com.jd.ecommerce.service.impl.CategoryServiceImpl} 中。</p>
  *
- * <p>职责说明：
- * <ul>
- *     <li>分类查询：获取所有分类、根据ID查询、根据父ID查询子分类</li>
- *     <li>分类管理：新增、修改、删除分类</li>
- * </ul></p>
- *
  * @author JD E-Commerce Team
  * @since 1.0.0
  */
+// 接口定义了分类相关的所有操作
 public interface CategoryService {
 
     /**
@@ -25,6 +23,7 @@ public interface CategoryService {
      *
      * @return 分类列表
      */
+    // 返回 List<Category>：一个分类对象的列表
     List<Category> getAllCategories();
 
     /**
